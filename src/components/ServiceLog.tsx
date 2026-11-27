@@ -15,10 +15,8 @@ export function ServiceLog() {
   return (
     <Section
       id="service-log"
-      code="[03] // service log"
-      ghost="Service log"
-      title={<>Service<br />record</>}
-      note="Four years of deployments across government, enterprise and training."
+      title="Experience"
+      note="Four years across government, enterprise and training."
     >
       <div className="log" ref={ref}>
         <motion.div className="log__progress" style={{ scaleY }} />
@@ -28,7 +26,7 @@ export function ServiceLog() {
               <span className="log__dot" />
               <div className="log__head">
                 <span className="log__period">{e.period}</span>
-                {e.current && <span className="log__badge">Active duty</span>}
+                {e.current && <span className="log__badge">Current</span>}
               </div>
               <h3 className="log__role">{e.role}</h3>
               <div className="log__org">

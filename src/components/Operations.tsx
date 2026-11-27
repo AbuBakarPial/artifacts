@@ -63,7 +63,6 @@ function StackCard({
       onPointerLeave={tilt.onPointerLeave}
     >
       <div className="casefile__top">
-        <span className="casefile__file">{project.file}</span>
         <span>{project.category}</span>
         <span>{project.year}</span>
         <span className="casefile__stamp">{project.impact}</span>
@@ -74,7 +73,7 @@ function StackCard({
 
       <div className="casefile__cols">
         <div>
-          <p className="casefile__sub">// Field notes</p>
+          <p className="casefile__sub">Highlights</p>
           <ul className="casefile__list">
             {project.highlights.map((h) => (
               <li key={h}>{h}</li>
@@ -82,7 +81,7 @@ function StackCard({
           </ul>
         </div>
         <div>
-          <p className="casefile__sub">// Stack</p>
+          <p className="casefile__sub">Tech stack</p>
           <div className="casefile__tech">
             {project.tech.map((t) => (
               <span className="chip" key={t}>
@@ -109,10 +108,8 @@ export function Operations() {
   return (
     <Section
       id="operations"
-      code="[02] // operations"
-      ghost="Operations"
-      title={<>Case<br />files</>}
-      note="Selected systems built for government institutions — serving millions of citizens."
+      title="Selected work"
+      note="Systems built for government institutions — serving millions of citizens."
     >
       <Reveal>
         <div className="stack" ref={containerRef}>

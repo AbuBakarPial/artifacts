@@ -45,7 +45,7 @@ export function Nav() {
       >
         <div className="wrap nav__inner">
           <a className="nav__brand" href="#top" aria-label="Back to top">
-            <b>ABS</b>://OPS <span>v2.0</span>
+            ABS<span> — portfolio</span>
           </a>
 
           <nav aria-label="Sections">
@@ -63,7 +63,6 @@ export function Nav() {
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
-                    <i>{s.code}</i>
                     {s.label}
                   </a>
                 </li>
@@ -73,7 +72,7 @@ export function Nav() {
 
           <div className="nav__side">
             <span className="nav__clock">
-              DHK <b>{clock}</b>
+              Dhaka <b>{clock}</b>
             </span>
             <button
               className="nav__kbd"
@@ -115,7 +114,6 @@ export function Nav() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.05 + i * 0.05, duration: 0.3, ease: "easeOut" }}
               >
-                <i>{s.code}</i>
                 {s.label}
               </motion.a>
             ))}

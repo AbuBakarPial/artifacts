@@ -44,12 +44,10 @@ function BentoCell({
   wide,
   children,
   enabled,
-  delay = 0,
 }: {
   wide?: boolean;
   children: React.ReactNode;
   enabled: boolean;
-  delay?: number;
 }) {
   const tilt = useTilt(enabled);
   return (
@@ -62,10 +60,6 @@ function BentoCell({
       }}
       onPointerMove={tilt.onPointerMove}
       onPointerLeave={tilt.onPointerLeave}
-      initial={enabled ? { opacity: 0, y: 22 } : false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -79,29 +73,9 @@ export function Profile() {
 
   return (
     <section className="section" id="profile">
-      <div className="ghost" aria-hidden="true">
-        Profile
-      </div>
-      <div className="sechead">
-        <div className="wrap sechead__inner">
-          <span className="sechead__code">[01] / profile</span>
-          <h2 className="sechead__name">
-            <span className="clip">
-              <motion.span
-                className="clip__inner"
-                initial={{ y: "112%" }}
-                whileInView={{ y: "0%" }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              >
-                Professional profile
-              </motion.span>
-            </span>
-          </h2>
-          <p className="sechead__note">
-            Who is operating this file — and what it has shipped
-          </p>
-        </div>
+      <div className="wrap sechead">
+        <h2 className="sechead__name">About</h2>
+        <p className="sechead__note">What I do, and what I have shipped</p>
       </div>
       <div className="wrap section__content">
           <Reveal>
@@ -131,18 +105,18 @@ export function Profile() {
           <div className="bcell__label">{stats[0].label}</div>
           <div className="bcell__foot">
             <span className="led" style={{ width: 8, height: 8, borderRadius: 0, background: "var(--accent)", display: "inline-block" }} />
-            <span>in continuous service since 2022</span>
+            <span>Since 2022</span>
           </div>
         </BentoCell>
 
-        <BentoCell enabled={finePointer} delay={0.06}>
+        <BentoCell enabled={finePointer}>
           <div className="bcell__value">
             <Counter value={stats[1].value} suffix={stats[1].suffix} />
           </div>
           <div className="bcell__label">{stats[1].label}</div>
         </BentoCell>
 
-        <BentoCell enabled={finePointer} delay={0.12}>
+        <BentoCell enabled={finePointer}>
           <div className="bcell__value">
             <Counter value={stats[2].value} suffix={stats[2].suffix} />
           </div>
@@ -156,7 +130,6 @@ export function Profile() {
               key={c.code}
               wide={i === 0 || i === 3}
               enabled={finePointer}
-              delay={0.05 + i * 0.05}
             >
               <span className="bcell__code">{c.code}</span>
               <Icon className="bcell__icon" size={16} strokeWidth={1.5} />
@@ -166,13 +139,13 @@ export function Profile() {
           );
         })}
 
-        <BentoCell wide enabled={finePointer} delay={0.28}>
+        <BentoCell wide enabled={finePointer}>
           <div className="bcell__value bcell__value--sm">
             <Counter value={stats[3].value} suffix={stats[3].suffix} />
           </div>
           <div className="bcell__label">{stats[3].label}</div>
           <div className="bcell__foot">
-            <span>base: {profile.location}</span>
+            <span>{profile.location}</span>
           </div>
         </BentoCell>
       </div>

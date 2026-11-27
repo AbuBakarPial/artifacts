@@ -7,10 +7,8 @@ export function Credentials() {
   return (
     <Section
       id="credentials"
-      code="[05] // credentials"
-      ghost="Registry"
-      title={<>Credential<br />registry</>}
-      note="Ten verified certifications from Oracle, CISCO and EC-Council — plus the academic record."
+      title="Credentials"
+      note="Ten certifications from Oracle, CISCO and EC-Council, plus the academic record."
     >
       <Reveal>
         <div className="ledger">

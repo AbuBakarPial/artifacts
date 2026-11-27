@@ -1,27 +1,13 @@
 import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { profile } from "../data/content";
 import { Reveal } from "./Reveal";
-import { useDhakaClock } from "../hooks/useDhakaClock";
-import { useVelocitySkew } from "../hooks/useVelocitySkew";
-import { motion } from "framer-motion";
-
 export function Contact() {
-  const clock = useDhakaClock();
-  const skew = useVelocitySkew(3);
 
   return (
     <section className="section contact" id="contact">
-      <div className="ghost" aria-hidden="true">
-        Contact
-      </div>
-      <div className="sechead">
-        <div className="wrap sechead__inner">
-          <span className="sechead__code">[06] / contact</span>
-          <h2 className="sechead__name">Open a channel</h2>
-          <p className="sechead__note">
-            For collaborations, security reviews or citizen-scale builds
-          </p>
-        </div>
+      <div className="wrap sechead">
+        <h2 className="sechead__name">Contact</h2>
+        <p className="sechead__note">Open to full-time roles, freelance builds and security reviews</p>
       </div>
       <div className="wrap section__content">
         <Reveal delay={0.1}>
@@ -74,18 +60,6 @@ export function Contact() {
         </Reveal>
       </div>
 
-      <div className="footer-marquee" aria-hidden="true">
-        <motion.div style={{ skewX: skew }} className="ticker__skew">
-          <div className="footer-marquee__track">
-            {Array.from({ length: 4 }, (_, i) => (
-              <span className="footer-marquee__item" key={i}>
-                Open a channel <i>/</i> Download CV <i>/</i> Say hello <i>/</i>
-              </span>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-
       <footer className="footer" style={{ marginTop: "clamp(40px, 5vw, 64px)" }}>
         <div className="wrap footer__inner">
           <span>
@@ -93,8 +67,7 @@ export function Contact() {
           </span>
           <span className="spacer" />
           <span>
-            Designed &amp; operated from Dhaka — local time{" "}
-            <b style={{ color: "var(--ink)" }}>{clock}</b>
+            Built in Dhaka, Bangladesh
           </span>
           <span className="spacer" />
           <a href={profile.github} target="_blank" rel="noopener noreferrer">

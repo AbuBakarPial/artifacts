@@ -54,7 +54,7 @@ export function Palette() {
     () => [
       ...navSections.map((s) => ({
         label: `Go to ${s.label.toLowerCase()}`,
-        hint: s.code,
+        hint: "go",
         run: () => go(s.id),
       })),
       {
@@ -185,7 +185,7 @@ export function Palette() {
                 <kbd>⏎</kbd> run
               </span>
               <span className="spacer" />
-              <span>ABS://OPS v2.0</span>
+              <span>abubakarpial.github.io</span>
             </div>
           </motion.div>
         </motion.div>

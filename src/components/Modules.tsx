@@ -12,10 +12,8 @@ export function Modules() {
   return (
     <Section
       id="modules"
-      code="[04] // modules"
-      ghost="Modules"
-      title={<>Capability<br />modules</>}
-      note="Six loaded modules — tap any header to expand its manifest."
+      title="Skills"
+      note="Six areas — tap a row to expand it."
     >
       <div>
         {skillGroups.map((g, i) => {

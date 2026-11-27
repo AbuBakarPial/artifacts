@@ -30,10 +30,10 @@ export const profile = {
 } as const;
 
 export const stats = [
-  { value: 3, suffix: "+", label: "Years in production" },
-  { value: 10, suffix: "+", label: "Certifications held" },
-  { value: 4, suffix: "+", label: "Major systems shipped" },
-  { value: 24, suffix: "/7", label: "Infrastructure uptime" },
+  { value: 3, suffix: "+", label: "Years of experience" },
+  { value: 10, suffix: "+", label: "Certifications" },
+  { value: 4, suffix: "+", label: "Projects shipped" },
+  { value: 24, suffix: "/7", label: "Reliability mindset" },
 ] as const;
 
 export const capabilities = [
@@ -355,10 +355,10 @@ export const tickerItems = [
 ] as const;
 
 export const navSections = [
-  { id: "profile", code: "01", label: "Profile" },
-  { id: "operations", code: "02", label: "Operations" },
-  { id: "service-log", code: "03", label: "Service log" },
-  { id: "modules", code: "04", label: "Modules" },
-  { id: "credentials", code: "05", label: "Credentials" },
-  { id: "contact", code: "06", label: "Contact" },
+  { id: "profile", label: "About" },
+  { id: "operations", label: "Work" },
+  { id: "service-log", label: "Experience" },
+  { id: "modules", label: "Skills" },
+  { id: "credentials", label: "Credentials" },
+  { id: "contact", label: "Contact" },
 ] as const;
