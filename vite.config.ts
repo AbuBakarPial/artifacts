@@ -1,17 +1,9 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
+import react from "@vitejs/plugin-react";
 
+// relative base keeps the build drop-in compatible with GitHub Pages
+// (abubakarpial.github.io/artifacts/) and any subdirectory host
 export default defineConfig({
-  base: "/",
-  server: {
-    host: "::",
-    port: 8080,
-  },
+  base: "./",
   plugins: [react()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
 });

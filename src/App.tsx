@@ -1,33 +1,49 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { Boot } from "./components/Boot";
+import { Cursor } from "./components/Cursor";
+import { Nav } from "./components/Nav";
+import { SmoothScroll } from "./components/SmoothScroll";
+import { Hero } from "./components/Hero";
+import { Ticker } from "./components/Ticker";
+import { Profile } from "./components/Profile";
+import { Operations } from "./components/Operations";
+import { ServiceLog } from "./components/ServiceLog";
+import { Modules } from "./components/Modules";
+import { Credentials } from "./components/Credentials";
+import { Contact } from "./components/Contact";
+import { ScrollTop } from "./components/ScrollTop";
+import { Palette } from "./components/Palette";
+import { Rails } from "./components/Rails";
+import { MarkerStrip } from "./components/MarkerStrip";
+import { SideNav } from "./components/SideNav";
 
-const queryClient = new QueryClient();
+export default function App() {
+  const [booted, setBooted] = useState(false);
 
-const baseUrl = import.meta.env.BASE_URL || "/";
-const basename = baseUrl === "/" ? "/" : baseUrl.replace(/\/$/, "");
-
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <ErrorBoundary>
-        <BrowserRouter basename={basename}>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </ErrorBoundary>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+  return (
+    <>
+      <SmoothScroll />
+      <Cursor />
+      <AnimatePresence>
+        {!booted && <Boot key="boot" onDone={() => setBooted(true)} />}
+      </AnimatePresence>
+      <Rails />
+      <Nav />
+      <MarkerStrip />
+      <SideNav />
+      <Palette />
+      <main>
+        <Hero started={booted} />
+        <Ticker />
+        <Profile />
+        <Operations />
+        <ServiceLog />
+        <Modules />
+        <Credentials />
+        <Contact />
+      </main>
+      <ScrollTop />
+    </>
+  );
+}

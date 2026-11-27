@@ -1,24 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Md. Abu Bakar Siddique | DevSecOps Engineer</title>
-    <script>
-      // Single Page App redirect for GitHub Pages
-      const segmentCount = 1; // Number of path segments to keep (for /artifacts/)
-      const location = window.location;
-      const pathSegmentsToKeep = location.pathname.split('/').slice(0, 1 + segmentCount).join('/');
-      const redirectPath = location.pathname.slice(pathSegmentsToKeep.length);
-      
-      location.replace(
-        location.protocol + '//' + location.hostname + (location.port ? ':' + location.port : '') +
-        pathSegmentsToKeep + '/' +
-        '?p=' + encodeURIComponent(redirectPath + location.search) +
-        location.hash
-      );
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page Not Found | ABS://OPS</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: clamp(24px, 5vw, 64px);
+        background: #fbfaf7;
+        color: #111111;
+        font-family: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+        position: relative;
+      }
+      .meta {
+        position: absolute;
+        top: 24px;
+        left: clamp(24px, 5vw, 64px);
+        right: clamp(24px, 5vw, 64px);
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.66rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #6d6d6d;
+        border-bottom: 1px solid #111111;
+        padding-bottom: 14px;
+      }
+      .code {
+        font-size: clamp(6rem, 24vw, 17rem);
+        font-family: "Archivo", "Helvetica Neue", system-ui, sans-serif;
+        font-weight: 800;
+        text-transform: uppercase;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        color: #111111;
+        user-select: none;
+      }
+      .code em {
+        font-style: normal;
+        color: #166534;
+      }
+      .log { margin-top: 30px; font-size: 0.85rem; line-height: 2; color: #6d6d6d; }
+      .log b { color: #166534; font-weight: 500; }
+      .log .ok { color: #111111; }
+      .back {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 15px 26px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #fbfaf7;
+        background: #111111;
+        text-decoration: none;
+        transition: background 0.2s ease;
+      }
+      .back:hover { background: #166534; }
+    </style>
   </head>
   <body>
-    Redirecting...
+    <div class="meta">
+      <span>ABS://OPS v2.0</span>
+      <span>23.8103° N / 90.4125° E</span>
+    </div>
+    <div class="code">4<em>0</em>4</div>
+    <div class="log">
+      <div><b>[error]</b> requested route not found in the sector map</div>
+      <div><span class="ok">[ok]</span> operator console online — all systems nominal</div>
+    </div>
+    <a class="back" href="./">← Return to base</a>
   </body>
 </html>
