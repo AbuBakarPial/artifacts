@@ -8,6 +8,10 @@ const WIPE = [0.76, 0, 0.24, 1] as const;
 /** Intro loader — one first-run moment, gone in ~1.4s. */
 export function Intro({ onDone }: { onDone: () => void }) {
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onDone();
+      return;
+    }
     window.dispatchEvent(new Event("boot:lock"));
     document.body.style.overflow = "hidden";
     const t = window.setTimeout(onDone, 1500);

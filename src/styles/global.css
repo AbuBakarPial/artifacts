@@ -1551,8 +1551,20 @@ button {
   html {
     scroll-behavior: auto;
   }
+  .intro {
+    display: none;
+  }
   .hero-caret {
     animation: none;
+  }
+  .ticker__track,
+  .rails__tape-inner {
+    animation: none;
+    transform: none !important;
+  }
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
   }
 }
 
@@ -1867,6 +1879,15 @@ button {
 
 @media (max-width: 1240px) {
   .sidenav {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .rails {
+    display: none;
+  }
+  .section::before {
     display: none;
   }
 }

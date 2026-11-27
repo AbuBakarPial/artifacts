@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Download, Mail } from "lucide-react";
 import { profile } from "../data/content";
 import { Magnetic } from "./Magnetic";
@@ -20,9 +20,17 @@ const rise = {
 /** Hero — name, role, bio and contact actions. The one authored entrance. */
 export function Hero({ ready }: { ready: boolean }) {
   const [typed, setTyped] = useState("");
+  const reduce = useReducedMotion();
   const roles = profile.roles;
 
   useEffect(() => {
+    if (!ready) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTyped(roles[0]);
+      return;
+    }
+
     let i = 0;
     let deleting = false;
     let cur = 0;
@@ -51,9 +59,9 @@ export function Hero({ ready }: { ready: boolean }) {
         }
       }
     };
-    timer = window.setTimeout(tick, ready ? 600 : 999999);
+    timer = window.setTimeout(tick, 500);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [ready, roles]);
 
   return (
     <section className="hero" id="top">
@@ -117,9 +125,13 @@ export function Hero({ ready }: { ready: boolean }) {
 
         <motion.div
           className="hero-photo"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: ready ? 0.25 : 999, ease: EASE }}
+          initial={reduce ? false : { opacity: 0, y: 14 }}
+          animate={
+            ready || reduce
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 14 }
+          }
+          transition={{ duration: 0.55, delay: ready ? 0.25 : 0, ease: EASE }}
         >
           <img src={profile.photoPath} alt="Portrait of Md. Abu Bakar Siddique" />
         </motion.div>
