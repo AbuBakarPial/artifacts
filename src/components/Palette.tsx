@@ -12,6 +12,7 @@ interface Item {
 /** Console command palette — Ctrl/⌘+K. Quick-nav, CV, contact actions. */
 export function Palette() {
   const [open, setOpen] = useState(false);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -21,7 +22,10 @@ export function Palette() {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((o) => !o);
+        setOpen((o) => {
+          if (!o) returnFocusRef.current = document.activeElement as HTMLElement;
+          return !o;
+        });
       }
       if (e.key === "Escape") setOpen(false);
     };
@@ -41,6 +45,9 @@ export function Palette() {
       setCopied(false);
       // focus after the panel mounts
       window.setTimeout(() => inputRef.current?.focus(), 60);
+    } else if (returnFocusRef.current) {
+      returnFocusRef.current.focus();
+      returnFocusRef.current = null;
     }
   }, [open]);
 
@@ -112,6 +119,7 @@ export function Palette() {
           <motion.div
             className="palette__panel"
             role="dialog"
+            aria-modal="true"
             aria-label="Command palette"
             initial={{ opacity: 0, y: 14, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -119,7 +127,7 @@ export function Palette() {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="palette__inputrow">
+            <div aria-live="polite" className="palette__inputrow">
               <span className="palette__prompt">&gt;_</span>
               <input
                 ref={inputRef}

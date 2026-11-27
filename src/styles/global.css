@@ -5,6 +5,7 @@
    ================================================================== */
 
 :root {
+  color-scheme: light;
   --paper: #fbfaf6;
   --white: #fefdfb;
   --ink: #131a16;
@@ -42,6 +43,26 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(22, 101, 52, 0.12);
+}
+
+/* skip link — first focusable element */
+.skip-link {
+  position: fixed;
+  top: -48px;
+  left: var(--gutter);
+  z-index: 400;
+  padding: 10px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  transition: top 0.2s var(--ease);
+}
+
+.skip-link:focus-visible {
+  top: 12px;
 }
 
 #root {
@@ -128,6 +149,7 @@ button {
   line-height: 0.98;
   font-size: clamp(2.2rem, 4vw, 3.4rem);
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .sechead__note {
@@ -1265,6 +1287,7 @@ button {
 .footer__inner a {
   color: var(--ink);
   border-bottom: 1px solid var(--line-strong);
+  text-underline-offset: 3px;
   transition: color 0.16s var(--ease), border-color 0.16s var(--ease);
 }
 
@@ -1350,6 +1373,7 @@ button {
   background: var(--white);
   border: 1px solid var(--ink);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  overscroll-behavior: contain;
 }
 
 .palette__inputrow {
@@ -1679,7 +1703,8 @@ button {
   animation: ticker 36s linear infinite;
 }
 
-.ticker:hover .ticker__track {
+.ticker:hover .ticker__track,
+.ticker:focus-within .ticker__track {
   animation-play-state: paused;
 }
 
@@ -1823,7 +1848,10 @@ button {
   font-family: var(--mono);
   font-size: 0.64rem;
   color: var(--gray);
-  padding: 2px 0;
+  padding: 4px 0;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
   transition: color 0.16s var(--ease), transform 0.16s var(--ease);
 }
 

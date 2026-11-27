@@ -24,12 +24,15 @@ export default function App() {
       <AnimatePresence>
         {!ready && <Intro key="intro" onDone={() => setReady(true)} />}
       </AnimatePresence>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Cursor />
       <Nav />
       <Rails />
       <SideNav />
       <Palette />
-      <main>
+      <main id="main">
         <Hero ready={ready} />
         <Ticker />
         <Profile />
