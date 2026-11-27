@@ -108,6 +108,7 @@ export function Operations() {
   return (
     <Section
       id="operations"
+      ghost="Work"
       title="Selected work"
       note="Systems built for government institutions — serving millions of citizens."
     >

@@ -15,6 +15,7 @@ export function ServiceLog() {
   return (
     <Section
       id="service-log"
+      ghost="Experience"
       title="Experience"
       note="Four years across government, enterprise and training."
     >

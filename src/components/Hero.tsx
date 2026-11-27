@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Download, Mail } from "lucide-react";
 import { profile } from "../data/content";
 import { Magnetic } from "./Magnetic";
+import { Terminal } from "./Terminal";
 
 const ROLE_MS = 2600;
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -17,7 +18,7 @@ const rise = {
 };
 
 /** Hero — name, role, bio and contact actions. The one authored entrance. */
-export function Hero() {
+export function Hero({ ready }: { ready: boolean }) {
   const [typed, setTyped] = useState("");
   const roles = profile.roles;
 
@@ -50,14 +51,14 @@ export function Hero() {
         }
       }
     };
-    timer = window.setTimeout(tick, 600);
+    timer = window.setTimeout(tick, ready ? 600 : 999999);
     return () => window.clearTimeout(timer);
   }, []);
 
   return (
     <section className="hero" id="top">
       <div className="wrap hero-grid">
-        <motion.div className="hero-copy" variants={stages} initial="hidden" animate="show">
+        <motion.div className="hero-copy" variants={stages} initial="hidden" animate={ready ? "show" : "hidden"}>
           <motion.h1 className="hero-name" variants={rise} aria-label={profile.name}>
             Md. Abu Bakar <span className="accent">Siddique</span>
           </motion.h1>
@@ -118,10 +119,11 @@ export function Hero() {
           className="hero-photo"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.25, ease: EASE }}
+          transition={{ duration: 0.55, delay: ready ? 0.25 : 999, ease: EASE }}
         >
           <img src={profile.photoPath} alt="Portrait of Md. Abu Bakar Siddique" />
         </motion.div>
+        <Terminal />
       </div>
     </section>
   );

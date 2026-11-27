@@ -1,7 +1,12 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { Intro } from "./components/Intro";
 import { Cursor } from "./components/Cursor";
 import { Nav } from "./components/Nav";
+import { Rails } from "./components/Rails";
+import { SideNav } from "./components/SideNav";
 import { Hero } from "./components/Hero";
+import { Ticker } from "./components/Ticker";
 import { Profile } from "./components/Profile";
 import { Operations } from "./components/Operations";
 import { ServiceLog } from "./components/ServiceLog";
@@ -12,17 +17,21 @@ import { ScrollTop } from "./components/ScrollTop";
 import { Palette } from "./components/Palette";
 
 export default function App() {
+  const [ready, setReady] = useState(false);
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <>
+      <AnimatePresence>
+        {!ready && <Intro key="intro" onDone={() => setReady(true)} />}
+      </AnimatePresence>
       <Cursor />
       <Nav />
+      <Rails />
+      <SideNav />
       <Palette />
       <main>
-        <Hero />
+        <Hero ready={ready} />
+        <Ticker />
         <Profile />
         <Operations />
         <ServiceLog />
@@ -31,6 +40,6 @@ export default function App() {
         <Contact />
       </main>
       <ScrollTop />
-    </motion.div>
+    </>
   );
 }

@@ -12,6 +12,7 @@ export function Modules() {
   return (
     <Section
       id="modules"
+      ghost="Skills"
       title="Skills"
       note="Six areas — tap a row to expand it."
     >
